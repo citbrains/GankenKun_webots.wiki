@@ -1,0 +1,16 @@
+RoboCup2021関連の情報を記載する
+
+### 基本情報
+
+開催期間　6/22~28
+
+ホームページ
+https://2021.robocup.org/
+
+### ヒューマノイドリーグ
+
+モデルの仕様  
+https://cdn.robocup.org/hl/wp/2021/04/v-hsc_model_specification_v1.0.pdf
+
+ルール
+https://humanoid.robocup.org/materials/rules/
