@@ -96,3 +96,15 @@ local number = words[3]
 
 どちらのタイプのジョイントも、以下の子を持つ必要があります。  
 - 前節の制約条件に合致する位置センサー
+
+### アクチュエーターとジョイントのパラメーター  
+
+以下のパラメータは、モータの仕様書から求める必要があります。- maxTorque - maxVelocity - dampingConstant - staticFriction  
+以下の手順で、データシートからこれらの値を決定してください。
+
+maxTorque = stallTorque
+maxVelocity = maxVelocity
+
+残りの2つのパラメータを生成するために、モーターのNTカーブを使用します。簡単にするために直線的であると仮定します。 ダンピング定数は、NT-カーブの傾きの負の値です。これを計算するには、曲線の端点を読み取り、その傾きを算出します。 静的摩擦は、NT曲線とx軸との交点を介して計算され、effectiveTorqueが得られます。staticFriction = stallTorque - effectiveTorque 複数の動作電圧が利用可能で、そのうちの1つにしかNT-Curveがない場合（Dynamixelモータの場合）、値はそれに応じてスケールアップされます。 この手順を説明するために、MX28のデータシートを見てみましょう。 12Vの場合： - maxTorque = stallTorque = 2.5 Nm - maxVelocity = maxVelocity = 55 rev.
+
+
