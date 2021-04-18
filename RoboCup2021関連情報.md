@@ -12,5 +12,5 @@ https://2021.robocup.org/
 モデルの仕様  
 https://cdn.robocup.org/hl/wp/2021/04/v-hsc_model_specification_v1.0.pdf
 
-ルール
+ルール  
 https://humanoid.robocup.org/materials/rules/
