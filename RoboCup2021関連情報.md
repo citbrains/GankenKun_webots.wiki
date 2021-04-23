@@ -12,7 +12,7 @@ https://2021.robocup.org/
 モデルの仕様  
 https://cdn.robocup.org/hl/wp/2021/04/v-hsc_model_specification_v1.0.pdf
 
-APIの仕様
+APIの仕様  
 https://cdn.robocup.org/hl/wp/2021/04/v-hsc_simulator_api_draft2.pdf
 
 ルール  
