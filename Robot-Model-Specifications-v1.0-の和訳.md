@@ -278,3 +278,121 @@ CADソフトウェアからモデルをエクスポートする際には、通�
 
 は、オプションの追加データシートやドキュメントをdocumentationフォルダに、ロボットモデルに要求されたその他のファイルをrobotフォルダに表示します。ロボットフォルダ内のロボットモデルに要求されるその他のファイルを示します。提出物には、KidSizeでは最大4台、AdultSizeでは最大2台のロボットモデルを含めることができます。提出物に含めることができます。
 
+### 付録
+
+古典的なダイナミクロスモーターのための値
+
+TCでは、Dynamixel motorに使用できるパラメータのリストを以下に示します。
+
+```
+MX28-torque-12V 2.50
+MX28-vel-12V 5.76
+MX28-damping-12V 3.29
+MX28-friction-12V 0.83
+MX28-torque-14.8V 3.10
+MX28-vel-14.8V 7.02
+MX28-damping-14.8V 3.24
+MX28-friction-14.8V 1.03
+MX64-torque-12V 6.00
+MX64-vel-12V 6.60
+MX64-damping-12V 1.51
+MX64-friction-12V 1.42
+MX64-torque-14.8V 7.30
+MX64-vel-14.8V 8.17
+MX64-damping-14.8V 1.54
+MX64-friction-14.8V 1.73
+MX106-torque-12V 8.40
+MX106-vel-12V 4.71
+MX106-damping-12V 0.79
+MX106-friction-12V 2.14
+MX106-torque-14.8V 10.00
+MX106-vel-14.8V 5.76
+MX106-damping-14.8V 0.81
+MX106-friction-14.8V 2.55
+XH540W270-torque-12V 10.60
+XH540W270-vel-12V 3.14
+XH540W270-damping-12V 0.34
+XH540W270-friction-12V 1.23
+XH540W270-torque-14.8V 12.90
+XH540W270-vel-14.8V 3.87
+XH540W270-damping-14.8V 0.34
+XH540W270-friction-14.8V 1.49
+```
+
+### モーターのパラメータを近似するスクリプト
+
+他のモーターのモーターパラメータを概算する必要がある場合、このスクリプトを再利用してその値を計算することができます。
+値を計算することができます。
+
+```
+import math
+
+VAR_LENGTH = 30
+class Point:
+def __init__(self, x, y):
+self.x = x
+self.y = y
+class JointSpecs:
+def __init__(self, name, max_tor_12V, max_tor_14_8V, max_vel_12V_rpm, max_vel_14_8V_rpm,
+NT_curve_point_1, NT_curve_point_2):
+self.name = name
+self.max_tor_12V = max_tor_12V
+self.max_tor_14_8V = max_tor_14_8V
+self.max_vel_12V_rpm = max_vel_12V_rpm
+self.max_vel_14_8V_rpm = max_vel_14_8V_rpm
+self.NT_curve_point_1_12V = NT_curve_point_1
+self.NT_curve_point_2_12V = NT_curve_point_2
+# convert to rad/s
+self.max_vel_12V = self.max_vel_12V_rpm * math.tau / 60
+self.max_vel_14_8V = self.max_vel_14_8V_rpm * math.tau / 60
+self.NT_curve_point_1_12V.y = self.NT_curve_point_1_12V.y * math.tau / 60
+self.NT_curve_point_2_12V.y = self.NT_curve_point_2_12V.y * math.tau / 60
+# scale N-T points from 12V to 14_8V
+self.scale_factor_tor = self.max_tor_14_8V / self.max_tor_12V
+self.scale_factor_vel = self.max_vel_14_8V / self.max_vel_12V
+self.NT_curve_point_1_14_8V = Point(
+self.NT_curve_point_1_12V.x * self.scale_factor_tor,
+self.NT_curve_point_1_12V.y * self.scale_factor_vel)
+self.NT_curve_point_2_14_8V = Point(
+self.NT_curve_point_2_12V.x * self.scale_factor_tor,
+self.NT_curve_point_2_12V.y * self.scale_factor_vel)
+def get_values(self, use_14_8V):
+# choose correct values based on voltage
+if use_14_8V:
+stall_torque = self.max_tor_14_8V
+vel = self.max_vel_14_8V
+point_1 = self.NT_curve_point_1_14_8V
+point_2 = self.NT_curve_point_2_14_8V
+else:
+stall_torque = self.max_tor_12V
+vel = self.max_vel_12V
+point_1 = self.NT_curve_point_1_12V
+point_2 = self.NT_curve_point_2_12V
+a = (point_2.y - point_1.y) / (point_2.x - point_1.x)
+b = point_1.y - (point_1.x * a)
+# compute torque at vel=0
+# 0 = a*x+b -> x = -b / a
+torque_vel0 = -b / a
+friction = stall_torque - torque_vel0
+self.print_value("torque", stall_torque, use_14_8V)
+self.print_value("vel", vel, use_14_8V)
+self.print_value("damping", -a, use_14_8V)
+self.print_value("friction", friction, use_14_8V)
+print("")
+def print_value(self, property_name, value, use_14_8V):
+v_text = "14.8V" if use_14_8V else "12V"
+var_name = (f"{self.name}-{property_name}-{v_text}").ljust(VAR_LENGTH)
+print(f"{var_name}{value:5.2f}")
+def print_all_values(self):
+self.get_values(False)
+self.get_values(True)
+# max_tor_12V, max_tor_14_8V, max_vel_12V_rpm, max_vel_14_8V_rpm, NT_curve_point_1, NT_curve_point_2
+JointSpecs("MX28", 2.5, 3.1, 55, 67, Point(0.112, 49),
+Point(1.288, 12)).print_all_values()
+JointSpecs("MX64", 6.0, 7.3, 63, 78, Point(0.15, 64),
+Point(2.85, 25)).print_all_values()
+JointSpecs("MX106", 8.4, 10, 45, 55, Point(0.7, 42),
+Point(5.6, 5)).print_all_values()
+JointSpecs("XH540W270", 10.6, 12.9, 30, 37, Point(0.4, 29),
+Point(8.6, 2.5)).print_all_values()
+```
