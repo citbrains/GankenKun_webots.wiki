@@ -84,8 +84,8 @@ reentryStartingPoseは、yに負の値を指定し、ロボットがフィール
 ロボットは以下の情報を含むSensorMeasurementsメッセージを定期的に受信する。
 
 - time : 測定が行われたダブルタイムスタンプ（単位：秒
-- message : メッセージ[]
-> - message_type: メッセージタイプ エラーまたは警告
+-- message : メッセージ[]
+- message_type: メッセージタイプ エラーまたは警告
 - text: 文字列の説明文
 - accelerometer : 加速度センサー測定値[].
 - name : 文字列
