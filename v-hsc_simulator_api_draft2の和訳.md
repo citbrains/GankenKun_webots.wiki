@@ -85,11 +85,11 @@ reentryStartingPoseは、yに負の値を指定し、ロボットがフィール
 
 - time : 測定が行われたダブルタイムスタンプ（単位：秒
 - message : メッセージ[]
-　- message_type: メッセージタイプ エラーまたは警告
-　- text: 文字列の説明文
+> - message_type: メッセージタイプ エラーまたは警告
+- text: 文字列の説明文
 - accelerometer : 加速度センサー測定値[].
-　- name : 文字列
-　- value : double[3] [m/sˆ2], x軸, y軸, z軸
+- name : 文字列
+- value : double[3] [m/sˆ2], x軸, y軸, z軸
 - bumper : バンパー計測値[] (BumperMeasurement[])
 - name : 文字列
 - value : boolean
