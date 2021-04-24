@@ -84,31 +84,144 @@ reentryStartingPoseは、yに負の値を指定し、ロボットがフィール
 ロボットは以下の情報を含むSensorMeasurementsメッセージを定期的に受信する。
 
 - time : 測定が行われたダブルタイムスタンプ（単位：秒
-    - message : メッセージ[]
+- message : メッセージ[]
     - message_type: メッセージタイプ エラーまたは警告
-- text: 文字列の説明文
+    - text: 文字列の説明文
 - accelerometer : 加速度センサー測定値[].
-- name : 文字列
-- value : double[3] [m/sˆ2], x軸, y軸, z軸
+    - name : 文字列
+    - value : double[3] [m/sˆ2], x軸, y軸, z軸
 - bumper : バンパー計測値[] (BumperMeasurement[])
-- name : 文字列
-- value : boolean
+    - name : 文字列
+    - value : boolean
 - camera : CameraMeasurement[] (カメラ計測)
 - name : 文字列
-- width : int
-- height : int
-- quality : int -1 = 生の画像、100 = 圧縮なし、0 = 高圧縮。現在，圧縮は行われていない．
-- image : char[] 生のRGBデータ（quality<0の場合）、それ以外はJPEGエンコードされたデータ
+    - width : int
+    - height : int
+    - quality : int -1 = 生の画像、100 = 圧縮なし、0 = 高圧縮。現在，圧縮は行われていない．
+    - image : char[] 生のRGBデータ（quality<0の場合）、それ以外はJPEGエンコードされたデータ
 - force : ForceMeasurement[]の略。
-- name : 文字列
-- value : double [N]
+    - name : 文字列
+    - value : double [N]
 - force3d : フォース3DMeasurement[] (フォース3DMeasurement)
-- name : 文字列
-- value : double[3] [N], X軸, Y軸, Z軸
+    - name : 文字列
+    - value : double[3] [N], X軸, Y軸, Z軸
 - gyro : ジャイロ計測値[].
-- name : 文字列
-- value : double[3] [rad/s], X軸, Y軸, Z軸
+    - name : 文字列
+    - value : double[3] [rad/s], X軸, Y軸, Z軸
 - position_sensor : 位置センサー計測値[] : string
-- name : 文字列
-- value : double [rad] or [m]
+    - name : 文字列
+    - value : double [rad] or [m]
 
+各チームの通信速度は50MB/sに制限されています。この帯域幅は、チームの設定ファイルで定義されたN台のロボットに均等に分配されます。したがって，各ロボット制御ソフトウェアは，50/N MB/sの帯域幅を個別に持つことになります。ロボットが予算を超えた場合（1秒単位の履歴）、パケットは廃棄されます。
+
+### メッセージの送信
+
+各ロボットは、以下のタイプのコマンドのリストを含む1つのメッセージを送信する。
+
+- motor_positions : MotorPosition[] (モーターポジション)
+    - name : 文字列
+    - position : double [m] or [rad]
+- motor_velocity : モーターベロシティ[].
+    - name : 文字列
+    - velocity: 倍 [m/s] または [rad/s]
+- motor_force : MotorForce[] （モーターフォース
+    - name : 文字列
+    - force : double [N] (力)
+- motor_torque : MotorTorque[] (モータートルク)
+    - name : 文字列
+    - torque : 2倍 [N.m]
+- motor_pid : MotorPID[] ドキュメント参照
+    - name : 文字列
+    - PID : double[3] [P,I,D]コントローラ値
+- sensor_time_step : SensorTimeStep[] 参照
+    - name : 文字列
+    - timeStep : int 2つの測定値の間の時間[ms]、0の場合はセンサーを無効にする
+    - リクエストがセンサーの最小タイムステップよりも低い場合（0ではない）、最小タイムステップが使用されます。
+    - 注：カメラのセンサーについては、以下の通りです。
+        - カメラの解像度を動的に変更することはできませんが、ゲーム中に同じ位置にあるカメラを有効にしたり無効にしたりして、固定された解像度の間で変更することは可能です。同じ位置、同じ向きで同じ視野に配置されたカメラは、ゲームの法則上、別のカメラとしては扱われません。
+- camera_quality : CameraQuality[] (カメラ品質)
+    - name : 文字列
+    - quality : int -1 = 生画像、100 = 圧縮なし、0 = 高圧縮。現在、圧縮は実装されていません。
+- camera_exposure : CameraExposure[] (カメラエクスポージャー)
+    - name : 文字列
+    - exposure : float unit: [J/mˆ2]
+
+### 付録
+
+json構成の例
+
+```
+{
+"name": "teamA",
+"players": {
+"1": {
+"robotModelName": "robotA",
+"dockerImg": "teamA_robotA",
+"dockerCmd": "launchRobot.sh --goalie",
+"halfTimeStartingPose": {
+"translation": [-3.5, -3.06, 0.24],
+"rotation": [0, 0, 1, 1.57]
+},
+"reentryStartingPose": {
+"translation": [-3, -3.11, 0.24],
+"rotation": [0.0, 0.707, 0.707, 3.14]
+},
+"shootoutStartingPose": {
+"translation": [2, 0, 0.24],
+"rotation": [-0.57735, -0.57735, -0.57735, -2.0944]
+}
+},
+"2": {
+"robotModelName": "robotA",
+"dockerImg": "teamA_robotA",
+"dockerCmd": "launchRobot.sh --fieldPlayer",
+"halfTimeStartingPose": {
+"translation": [-3.5, 3.06, 0.24],
+"rotation": [0, 0, 1, -1.57]
+},
+"reentryStartingPose": {
+"translation": [-3, -3.11, 0.24],
+"rotation": [0.0, 0.707, 0.707, 3.14]
+},
+"shootoutStartingPose": {
+"translation": [2, 0, 0.24],
+"rotation": [-0.57735, -0.57735, -0.57735, -2.0944]
+}
+},
+"3": {
+"robotModelName": "robotB",
+"dockerImg": "teamA_robotB",
+"dockerCmd": "launchRobot.sh --fieldPlayer",
+"halfTimeStartingPose": {
+"translation": [-0.75, -3.06, 0.24],
+"rotation": [0, 0, 1, 1.57]
+},
+"reentryStartingPose": {
+"translation": [-3, -3.11, 0.24],
+"rotation": [0.0, 0.707, 0.707, 3.14]
+},
+"shootoutStartingPose": {
+"translation": [2, 0, 0.24],
+"rotation": [-0.57735, -0.57735, -0.57735, -2.0944]
+}
+},
+"4": {
+"robotModelName": "robotB",
+"dockerImg": "teamA_robotB",
+"dockerCmd": "launchRobot.sh --fieldPlayer",
+"halfTimeStartingPose": {
+"translation": [-0.75, 3.06, 0.24],
+"rotation": [0, 0, 1, -1.57]
+},
+"reentryStartingPose": {
+"translation": [-3, -3.11, 0.24],
+"rotation": [0.0, 0.707, 0.707, 3.14]
+},
+"shootoutStartingPose": {
+"translation": [2, 0, 0.24],
+"rotation": [-0.57735, -0.57735, -0.57735, -2.0944]
+}
+}
+}
+}
+```
