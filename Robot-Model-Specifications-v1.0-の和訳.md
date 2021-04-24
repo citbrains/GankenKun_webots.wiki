@@ -102,9 +102,88 @@ local number = words[3]
 以下のパラメータは、モータの仕様書から求める必要があります。- maxTorque - maxVelocity - dampingConstant - staticFriction  
 以下の手順で、データシートからこれらの値を決定してください。
 
-maxTorque = stallTorque
+maxTorque = stallTorque  
 maxVelocity = maxVelocity
 
-残りの2つのパラメータを生成するために、モーターのNTカーブを使用します。簡単にするために直線的であると仮定します。 ダンピング定数は、NT-カーブの傾きの負の値です。これを計算するには、曲線の端点を読み取り、その傾きを算出します。 静的摩擦は、NT曲線とx軸との交点を介して計算され、effectiveTorqueが得られます。staticFriction = stallTorque - effectiveTorque 複数の動作電圧が利用可能で、そのうちの1つにしかNT-Curveがない場合（Dynamixelモータの場合）、値はそれに応じてスケールアップされます。 この手順を説明するために、MX28のデータシートを見てみましょう。 12Vの場合： - maxTorque = stallTorque = 2.5 Nm - maxVelocity = maxVelocity = 55 rev.
+残りの2つのパラメータを生成するために、モーターのNTカーブを使用します。簡単にするために直線的であると仮定します。ダンピング定数は、NT-カーブの傾きの負の値です。これを計算するには、曲線の端点を読み取って、その傾きを計算します。  
+静的摩擦は、NT曲線とX軸との交点で計算され、有効トルクが得られます。すると
 
+staticFriction = stallTorque - effectiveTorque
 
+複数の動作電圧があるが、そのうちの1つにしかNTカーブがない場合（Dynamixelモータの場合）、値はそれに応じてスケールアップされます。  
+ここでは、MX28のデータシートを見ながら、全体の流れを説明します。
+
+At 12V: - maxTorque = stallTorque = 2.5 Nm - maxVelocity = maxVelocity = 55 rev/min = 5.76 rad/s
+
+NT曲線の2つの終点を、Point1 = (0.112 Nm, 49 rev/min = 5.13 rad/s)、Point2 = (1.288 Nm, 12 rev/min = 1.26 rad/s)と読み取る。dampingConstantを求めるために、負の傾きを計算します。
+
+dampingConstant = -((Point2.y - Point1.y) / (Point2.x - Point1.x)) = -((1.26 - 5.13)/ (1.288 - 0.112)) = 3.29
+
+静摩擦を求めるために、effectiveTorqueは以下のように計算されます。
+
+effectiveTorque = -(Point1.y / (-dampingConstant)) - Point1.x = -(5.13 / -3.29) - 0.112 = 1.67  
+staticFriction = stallTorque - e˙ectiveTorque = 2.5 - 1.67 = 0.83
+
+12V以外の電圧を使用した場合、グラフの読み取りポイントはX軸にトルク・スケーリング・ファクター、Y軸に速度スケーリング・ファクターでスケーリングされます。
+
+velocityScalingFactor = maxVelocityAt14_8V / maxVelocityAt12V  
+torqueScalingFactor = maxTorqueAt14_8V / maxTorqueAt12V
+
+PROTOファイルの作成を容易にするために、付録として2つの要素が用意されています。
+
+- 古典的なダイナミクロスモーターで計算されたパラメータです。
+- お手持ちのモーターのデータシートから、これらの値を簡単に計算できるスクリプトです。
+
+ロボットの構造  
+チームは、使用する構成をpostures.jsonという専用のファイルに記述します。
+
+- 直立した姿勢の場合（膝を完全に伸ばした状態
+- 最長伸展姿勢の場合
+
+ファイルのフォーマットは以下の通りです（値はrad）
+
+{
+"robot_name" : "MyRobotName",
+"upright" : {
+"motor_1_name": 0.123,
+"motor_2_name": 0.456,
+...
+},
+"extension": {
+"motor_1_name": 0.123,
+"motor_2_name": 0.456,
+...
+}
+}
+
+各ロボットは、以下のようなアノテーションを持つボディパーツをSolid名に合わせて合成する必要があります。
+
+- [foot]: 歩行時に地面に接することができるすべてのボディパーツを対象とする（例：Solid.name "left foot [foot]")。
+- [arm]: 肩から手までのすべてのボディパーツ用。それらのパーツは、ボールに触れることはできません（例：Solid.name "left elbow [arm]" ）。
+
+また、一部の関節（モーター）には、以下の接尾語を付けてください。
+
+- [shoulder]：腕の第一関節の軸（例：名前 "right shoulder pitch [shoulder]"）
+- [hip]：足の第一関節の軸が接地面と平行になっているもの（例：名前 "left hip roll [hip]"）
+
+### モデルの書き方のガイドライン
+
+プロトの書き方に関する一般的なガイドラインは、サイバーボティクスのドキュメントを参照してください。  
+DEF/USEメカニズムの使用や、プロトを複数のサブファイルに分割することが推奨されます（特にビジュアルモデルや複雑なコリジョンモデルはそれぞれのファイルに）。  
+既にロボットの URDF をお持ちの場合は、urdf2webots を使用すると良いスタートラインに立てると思いますが、手動での調整が必要になるでしょう。
+
+### 衝突モデルの複雑さ
+
+シミュレーションは合理的なリアルタイムファクターで実行されなければならないため、衝突モデル（例：boundingObject）は幾何学的なプリミティブ（ボックス、カプセル、シリンダー、スフィア）から構築されなければなりません。  
+これらの衝突モデルを手動で作成するには、onshape-to-robots の純粋な形状近似に基づいたツールをお勧めします。  
+すでにロボットのURDFモデルを使用している場合は、simplify_urdf_collisionツールを使用して、回転したバウンディングボックスを生成することができます。  
+
+### ビジュアルモデル
+
+ビジュアルモデルの複雑さ（三角形の数）は、コリジョンモデルの複雑さに比べてそれほど問題ではありませんが、それでも適度に低く設定する必要があります（例：総頂点数が50,000以下）。  
+CADソフトウェアからモデルをエクスポートする際には、通常、メッシュ近似の解像度を設定することができます。メッシュモデルしかない場合は、MeshlabのQuadratic Edge Collapse Decimationのようなソフトウェアを使用することができます。  
+実物のロボットに合わせて、アピアランスやPBRAppearanceを適用することをお勧めします。ここでは、サイバーボティクス社が提供するいくつかのアピアランスを紹介します。
+
+### モデルの検査
+
+モデルの検査は、以下の要素に基づいて行われます。
