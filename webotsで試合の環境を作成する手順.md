@@ -1,3 +1,11 @@
+### 環境の構築方法
+
+以下にwebotsのインストール方法がある．
+https://github.com/cyberbotics/webots/wiki/Linux-installation
+
+試行錯誤が含まれるが実行までの過程を記録した動画を作成した．
+https://youtu.be/qx0qSdGdZKk
+
 ### 入江さんから
 
 とりあえず、webotsをソースからfeature-robocup-controllersブランチでビルド・動作できることを確認しました。
