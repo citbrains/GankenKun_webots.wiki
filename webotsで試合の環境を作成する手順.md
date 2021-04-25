@@ -1,1 +1,29 @@
-issueで議論した結果をこちらに載せます．
+### 入江さんから
+
+とりあえず、webotsをソースからfeature-robocup-controllersブランチでビルド・動作できることを確認しました。
+
+* 準備
+```
+git clone --recursive -b feature-robocup-controllers https://github.com/cyberbotics/webots
+cd webots
+git branch (ブランチfeature-robocup-controllersにいることを確認する)
+sudo ./scripts/install/linux_compilation_dependencies.sh 
+sudo apt install libglm-dev
+```
+もしcloneするときに--recursiveをつけ忘れたら ```git submodule update --init --recursive``` を実行する
+
+
+* コンパイル
+    -  make -j4   (jの後の数字はCPUコア数にするとよい)
+
+* トラブルシューティング
+   - makeが途中で進まなくなることがよくある。原因はWebotsのサーバーが弱いのか、ダウンロードの失敗
+   - 何度かやり直してもうまく行かない場合は、ファイルを直接配置するとよい [ここからダウンロードできるようにしました](https://drive.google.com/drive/folders/1eSE1_oEx44hJDY8_laZ3aRTnZR8ETxT3?usp=sharing)
+   - dependencies/ に配置
+       - webots-qt-5.15.0-linux64-release.tar.bz2
+       - lua-gd-linux64.tar.bz2
+       - libassimp.5.0.1.tar.bz2
+       - libOIS.1.4.tar.bz2
+       - libpico.tar.bz2
+  - projects/default/resources/ に配置
+       - sumo-0.30-linux64.tar.gz
