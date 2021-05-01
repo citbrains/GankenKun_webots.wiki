@@ -17,6 +17,9 @@ cd webots
 git branch (ブランチfeature-robocup-controllersにいることを確認する)
 sudo ./scripts/install/linux_compilation_dependencies.sh 
 sudo apt install libglm-dev
+git clone https://github.com/nothings/stb
+cd stb
+mv *.h /usr/local/include
 ```
 もしcloneするときに--recursiveをつけ忘れたら ```git submodule update --init --recursive``` を実行する
 
