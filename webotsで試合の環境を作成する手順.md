@@ -6,11 +6,11 @@ https://github.com/cyberbotics/webots/wiki/Linux-installation
 試行錯誤が含まれるが実行までの過程を記録した動画を作成した．  
 https://youtu.be/qx0qSdGdZKk
 
-### 入江さんから
+### 以下は入江のメモです
 
 とりあえず、webotsをソースからfeature-robocup-controllersブランチでビルド・動作できることを確認しました。
 
-* 準備
+* Webotsビルドの準備
 ```
 git clone --recursive -b feature-robocup-controllers https://github.com/cyberbotics/webots
 cd webots
@@ -25,7 +25,9 @@ mv *.h /usr/local/include
 
 
 * コンパイル
-    -  make -j4   (jの後の数字はCPUコア数にするとよい)
+```
+make -j4   (jの後の数字はCPUコア数にするとよい)
+```
 
 * トラブルシューティング
    - makeが途中で進まなくなることがよくある。原因はWebotsのサーバーが弱いのか、ダウンロードの失敗
@@ -38,3 +40,17 @@ mv *.h /usr/local/include
        - libpico.tar.bz2
   - projects/default/resources/ に配置
        - sumo-0.30-linux64.tar.gz
+
+* hr46のビルド
+```
+git clone -b hr46_b3m_webots https://github.com/citbrains/GankenKun_webots
+cd GankenKun_webots/controllers/hr46_b3m
+rm -r build
+cmake .
+make -j4
+```
+
+* 戦略プログラム側のビルド
+- いつもと違うのは、cmakeに-DUSE_WEBOTS_SIMULATOR=1をつけて実行する
+- export LD_LIBRARY_PATH=(ビルドディレクトリ)/vision/protobuf
+- python cgi.py (など)
