@@ -10,7 +10,7 @@ https://youtu.be/qx0qSdGdZKk
 
 とりあえず、webotsをソースからfeature-robocup-controllersブランチでビルド・動作できることを確認しました。
 
-* Webotsビルドの準備
+## Webotsビルドの準備
 ```
 git clone --recursive -b feature-robocup-controllers https://github.com/cyberbotics/webots
 cd webots
@@ -24,12 +24,12 @@ mv *.h /usr/local/include
 もしcloneするときに--recursiveをつけ忘れたら ```git submodule update --init --recursive``` を実行する
 
 
-* コンパイル
+## コンパイル
 ```
 make -j4   (jの後の数字はCPUコア数にするとよい)
 ```
 
-* トラブルシューティング
+### トラブルシューティング
    - makeが途中で進まなくなることがよくある。原因はWebotsのサーバーが弱いのか、ダウンロードの失敗
    - 何度かやり直してもうまく行かない場合は、ファイルを直接配置するとよい [ここからダウンロードできるようにしました](https://drive.google.com/drive/folders/1eSE1_oEx44hJDY8_laZ3aRTnZR8ETxT3?usp=sharing)
    - dependencies/ に配置
@@ -41,7 +41,7 @@ make -j4   (jの後の数字はCPUコア数にするとよい)
   - projects/default/resources/ に配置
        - sumo-0.30-linux64.tar.gz
 
-* hr46のビルド
+## hr46のビルド
 ```
 git clone -b hr46_b3m_webots https://github.com/citbrains/GankenKun_webots
 cd GankenKun_webots/controllers/hr46_b3m
@@ -50,7 +50,7 @@ cmake .
 make -j4
 ```
 
-* 戦略プログラム側のビルド
-- いつもと違うのは、cmakeに-DUSE_WEBOTS_SIMULATOR=1をつけて実行する
-- export LD_LIBRARY_PATH=(ビルドディレクトリ)/vision/protobuf
-- python cgi.py (など)
+## 戦略プログラム側のビルド
+   - いつもと違うのは、cmakeに-DUSE_WEBOTS_SIMULATOR=1をつけて実行する
+   - export LD_LIBRARY_PATH=(ビルドディレクトリ)/vision/protobuf
+   - python cgi.py (など)
