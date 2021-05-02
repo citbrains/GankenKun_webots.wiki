@@ -24,9 +24,11 @@ mv *.h /usr/local/include
 もしcloneするときに--recursiveをつけ忘れたら ```git submodule update --init --recursive``` を実行する
 
 
-## コンパイル
+## コンパイル & 実行
 ```
+cd webots
 make -j4   (jの後の数字はCPUコア数にするとよい)
+./webots
 ```
 
 ### トラブルシューティング
@@ -42,15 +44,18 @@ make -j4   (jの後の数字はCPUコア数にするとよい)
        - sumo-0.30-linux64.tar.gz
 
 ## hr46のビルド
+- [ProtocolBuffer](https://github.com/protocolbuffers/protobuf)をソースからインストールする
+- export WEBOTS_HOME=~/webots (とかwebotをビルドした場所)
 ```
 git clone -b hr46_b3m_webots https://github.com/citbrains/GankenKun_webots
 cd GankenKun_webots/controllers/hr46_b3m
 rm -r build
-cmake .
-make -j4
+cmake -Bbuild
+cmake --build build
+mv build/hr46_b3m .
 ```
 
 ## 戦略プログラム側のビルド
    - いつもと違うのは、cmakeに-DUSE_WEBOTS_SIMULATOR=1をつけて実行する
    - export LD_LIBRARY_PATH=(ビルドディレクトリ)/vision/protobuf
-   - python cgi.py (など)
+   - python3 cgi.py (など)
