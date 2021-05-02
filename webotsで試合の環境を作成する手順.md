@@ -24,11 +24,9 @@ mv *.h /usr/local/include
 もしcloneするときに--recursiveをつけ忘れたら ```git submodule update --init --recursive``` を実行する
 
 
-## コンパイル & 実行
+## コンパイル
 ```
-cd webots
 make -j4   (jの後の数字はCPUコア数にするとよい)
-./webots
 ```
 
 ### トラブルシューティング
@@ -45,17 +43,25 @@ make -j4   (jの後の数字はCPUコア数にするとよい)
 
 ## hr46のビルド
 - [ProtocolBuffer](https://github.com/protocolbuffers/protobuf)をソースからインストールする
+- 新しいバージョンのCMakeをインストールする https://apt.kitware.com/
 - export WEBOTS_HOME=~/webots (とかwebotをビルドした場所)
 ```
 git clone -b hr46_b3m_webots https://github.com/citbrains/GankenKun_webots
 cd GankenKun_webots/controllers/hr46_b3m
 rm -r build
 cmake -Bbuild
-cmake --build build
-mv build/hr46_b3m .
+cd build
+make -j4
+mv hr46_b3m ..
 ```
 
 ## 戦略プログラム側のビルド
    - いつもと違うのは、cmakeに-DUSE_WEBOTS_SIMULATOR=1をつけて実行する
    - export LD_LIBRARY_PATH=(ビルドディレクトリ)/vision/protobuf
+
+## 実行方法
+- 戦略プログラムの起動
    - python3 cgi.py (など)
+- Webotsを起動
+   - cd webots && ./webots
+   - WebotsでGankenkun_webots/worlds/soccer.wbtを開く
