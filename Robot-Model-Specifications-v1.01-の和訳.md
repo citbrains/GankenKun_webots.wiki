@@ -28,14 +28,15 @@ Dynamixel Motor MX28, MX64, MX106, XH540-W270の値の例は付録に記載さ�
 
 ロボットモデルは PROTO シンタックスでなければならないため，以下のフィールドを公開する必要がある．
 
-?	translation
-?	rotation
-?	name
-?	controllerArgs
+- translation
+- rotation
+- name
+- controllerArgs
 
 公開されているすべてのフィールドは、レフリーによって自動的に埋められます。他のパラメータを公開してもよいが、それらは無視される（例：デフォルト値に設定される）。
 使用するモーターの種類ごとのパラメータなど、モデルの主要なパラメータを公開することが推奨されます。
 
+```
 PROTO MyRobot [
 field SFVec3f translation 0 0 0
 field SFRotation rotation 0 1 0 0
@@ -58,10 +59,12 @@ controllerArgs IS controllerArgs
 ...
 }
 }
+```
 
 サイバーボティクス社が提供する README に記載されているように、名前のフィールドを解析して、ロボットがチームカラーと選手番号を表示するように適応させる必要があります。
 チームカラーと選手番号を表示するために、ロボットがそれに適応するようにしてください。
 
+```
 if fields.name.value ~= '' then
 -- name is supposed to be something like "red player 2" or "blue player 1"
 local words = {}
@@ -69,6 +72,7 @@ for word in fields.name.value:gmatch("%w+") do table.insert(words, word) end
 local color = words[1]
 local number = words[3]
 Then, the color and number variables
+```
 
 そして、PROTOファイルが要求された色とプレーヤー番号を表示するために、色と番号の変数を使用する必要があります。これは、これらの変数からテクスチャ名を作成したり、マテリアルの色の割り当てや形状の作成などに直接使用することで実現できます。
 最後に、すべてのモデルで selfCollision を有効にしてください。
