@@ -14,7 +14,7 @@ https://cdn.robocup.org/hl/wp/2021/05/v-hsc_server_specification_draft3.pdf
 [翻訳](https://github.com/citbrains/GankenKun_webots/wiki/Server-Specification-of-the-Virtual-Soccer-Competition-(draft3)-%E3%81%AE%E7%BF%BB%E8%A8%B3)
 
 モデルの仕様  
-https://cdn.robocup.org/hl/wp/2021/05/v-hsc_model_specification_v1.02.pdf
+https://cdn.robocup.org/hl/wp/2021/05/v-hsc_model_specification_v1.02.pdf  
 [翻訳](https://github.com/citbrains/GankenKun_webots/wiki/v-hsc_model_specification_v1.02%E3%81%AE%E7%BF%BB%E8%A8%B3)
 
 APIの仕様  
