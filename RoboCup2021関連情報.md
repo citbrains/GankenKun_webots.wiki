@@ -28,4 +28,6 @@ https://cdn.robocup.org/hl/wp/2021/04/v-hsc_simulator_api_draft2.pdf
 [和訳](https://github.com/citbrains/GankenKun_webots/wiki/v-hsc_simulator_api_draft2%E3%81%AE%E5%92%8C%E8%A8%B3)
 
 ルール  
+https://cdn.robocup.org/hl/wp/2021/04/V-HL21_Rules_v2.pdf
+
 https://cdn.robocup.org/hl/wp/2021/04/V-HL21_Rules_Draft3.pdf
