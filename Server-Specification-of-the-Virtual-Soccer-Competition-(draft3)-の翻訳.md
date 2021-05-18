@@ -95,6 +95,8 @@ Dockerイメージのプッシュに関する詳細は、https://docs.aws.amazon
 
 APIサーバーとAutoRefはどちらもWebotsのスーパーバイザーとして実装されています。
 
+![image](https://user-images.githubusercontent.com/5755200/118611276-9c2e0980-b7f7-11eb-9a49-b7a9e56a2cad.png)
+
 図1：仮想サッカー大会のネットワーク通信の様子。Webots シミュレータからの情報は、API サーバを介してのみアクセス可能です。AutoRefはGameControllerとのやりとりのみで、ロボットVMとの直接のやりとりはありません。  
 1つのチームのすべてのロボットVMとシミュレータAPIの間の総帯域幅は50MB/sに制限され、プレイするすべてのロボットに均等に分配されます。例えば、KidSize のチームが 4 台のロボット ID を含む config.json を提供した場合、各ロボット VM の帯域幅は 12.5MB/s となります。同じチームのロボットVM間の総帯域幅は1MB/sに制限されます。対戦チームのロボットVMは通信できません。  
 Dockerイメージは、ホストネットワークを使って実行されます（docker run --network hostと考えてください）。したがって、Dockerコンテナ内のすべてのポートは、ロボットVMの外部から到達可能です。  
