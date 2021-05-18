@@ -10,7 +10,7 @@ https://2021.robocup.org/
 ### ヒューマノイドリーグ
 
 サーバーの仕様  
-https://cdn.robocup.org/hl/wp/2021/04/v-hsc_server_specification_draft1.pdf
+https://cdn.robocup.org/hl/wp/2021/05/v-hsc_server_specification_draft3.pdf
 
 モデルの仕様  
 https://cdn.robocup.org/hl/wp/2021/04/v-hsc_model_specification_v1.01.pdf  
