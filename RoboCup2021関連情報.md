@@ -19,6 +19,7 @@ https://cdn.robocup.org/hl/wp/2021/05/v-hsc_model_specification_v1.02.pdf
 
 APIの仕様  
 https://cdn.robocup.org/hl/wp/2021/05/v-hsc_simulator_api_v1.0.pdf
+[翻訳](https://github.com/citbrains/GankenKun_webots/wiki/v-hsc_simulator_api_v1.0)
 
 ルール  
 https://cdn.robocup.org/hl/wp/2021/04/V-HL21_Rules_v2.pdf
