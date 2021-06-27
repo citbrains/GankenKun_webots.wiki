@@ -23,9 +23,10 @@ Misumi GEAHS2.0-50-15-A-10-KFC17-K3 ×1
 6) Control software		Kondo B3M Manager Ver 1.1.3.2 x 1
 7) Camera			Apple iPhone11 x 1
 
-![図 (1)](https://user-images.githubusercontent.com/53966346/123537506-c36ae580-d76a-11eb-93d0-8b81ab988ae9.jpg)
+<img src ="https://user-images.githubusercontent.com/53966346/123537506-c36ae580-d76a-11eb-93d0-8b81ab988ae9.jpg" width="320px"> 
+<img src ="https://user-images.githubusercontent.com/53966346/123537507-c4037c00-d76a-11eb-8ba6-dfa0d3d5cd99.jpg" width="320px"> 
 
-![図](https://user-images.githubusercontent.com/53966346/123537507-c4037c00-d76a-11eb-8ba6-dfa0d3d5cd99.jpg)
+Fig. A-1 Experimental Setup
 
 ### Powder brake
 
