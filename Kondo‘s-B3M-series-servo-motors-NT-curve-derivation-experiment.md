@@ -1,8 +1,8 @@
-# Measurement the T-N curve
+# Measurement the NT curve
 
 ## 1. Introduction
 
-We obtained the following values 1)-3) used in the proto file through experiments. We plotted the T (Torque) - N (Angular Velocity) curve by measuring angular velocity of the servo motor under different loads applied by a powder brake.
+We obtained the following values 1)-3) used in the proto file through experiments. We plotted the N (Angular Velocity) - T (Torque) curve by measuring angular velocity of the servo motor under different loads applied by a powder brake.
 
 1) Maximum torque
 2) maximum velocity
@@ -76,7 +76,7 @@ Therefore, we make the reduction ratio 1/4 and increase the rated torque by 4 ti
 
 6) Determining the rotation speed visually from the video.
 
-7) Repeat the procedure above several times using different loads (current to the powder brake) to calculate the T-N curve based on the obtained data.
+7) Repeat the procedure above several times using different loads (current to the powder brake) to calculate the NT curve based on the obtained data.
 
 8) Calculating the following values based on the obtained data.
 .
